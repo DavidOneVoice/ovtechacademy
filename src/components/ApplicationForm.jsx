@@ -108,7 +108,7 @@ export default function ApplicationForm({ type = "scholarship" }) {
     finally { submitting.current = false; setBusy(false); }
   };
   return <main className="academy-registration"><Navbar />
-    <header className="academy-registration-heading"><span className="academy-eyebrow">{COHORT.label} cohort · {COHORT.startDateLabel}</span>
+    <header className="academy-registration-heading"><span className="academy-eyebrow">{scholarship ? "Next cohort date to be announced" : `${COHORT.label} cohort · ${COHORT.startDateLabel}`}</span>
       <h1>{scholarship ? "OVTech Scholarship Application" : "Full-Tuition Registration"}</h1>
       <p>{scholarship ? "Choose your course and tell us about yourself. You only pay the scholarship fee if your application is approved." : "Your details first. Secure payment next. Then come back to complete your registration."}</p>
     </header>
@@ -138,7 +138,7 @@ export default function ApplicationForm({ type = "scholarship" }) {
         {!scholarship && <p className="academy-form-help">Next, review your details and open your course’s payment page. Your draft stays in this browser for seven days. After payment, return to complete registration. Already paid? <a target="_blank" rel="noopener noreferrer" href="/payment-success">Check payment and complete registration</a>.</p>}
       </form>
       <aside className="academy-registration-summary"><span className="academy-eyebrow">Your learning plan</span><h2>{course?.title || "Your next chapter"}</h2>
-        {course ? <><img src={course.image} alt={course.alt} width="1536" height="1024" /><dl><div><dt>Starts</dt><dd>{COHORT.startDateLabel}</dd></div><div><dt>Duration</dt><dd>{course.duration}</dd></div><div><dt>Full tuition</dt><dd>{fees ? fees.tuition : <PricingStatus />}</dd></div>{scholarship && fees && <><div><dt>Scholarship support</dt><dd>{fees.scholarshipPercent}</dd></div><div><dt>You pay if approved</dt><dd>{fees.scholarship} ({fees.studentPaysPercent})</dd></div></>}</dl></> : <p>Pick one of our six courses to see the exact fee, duration, and available class format.</p>}
+        {course ? <><img src={course.image} alt={course.alt} width="1536" height="1024" /><dl><div><dt>Starts</dt><dd>{scholarship ? "To be announced" : COHORT.startDateLabel}</dd></div><div><dt>Duration</dt><dd>{course.duration}</dd></div><div><dt>Full tuition</dt><dd>{fees ? fees.tuition : <PricingStatus />}</dd></div>{scholarship && fees && <><div><dt>Scholarship support</dt><dd>{fees.scholarshipPercent}</dd></div><div><dt>You pay if approved</dt><dd>{fees.scholarship} ({fees.studentPaysPercent})</dd></div></>}</dl></> : <p>Pick one of our six courses to see the exact fee, duration, and available class format.</p>}
         <a target="_blank" rel="noopener noreferrer" href={scholarship ? `/register${course ? `?course=${course.id}` : ""}` : `/scholarship${course ? `?course=${course.id}` : ""}`}>{scholarship ? "Prefer full tuition? Register here →" : "Looking for a scholarship? Apply here →"}</a>
       </aside>
     </div>}
