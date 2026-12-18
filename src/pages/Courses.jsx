@@ -5,7 +5,6 @@ import Navbar from "../components/Navbar";
 import CourseCard from "../components/CourseCard";
 import CourseOutline from "../components/CourseOutline";
 import courses from "../data/courses";
-import { COHORT } from "../data/cohort";
 import "./Courses.css";
 
 export default function Courses() {
@@ -19,7 +18,7 @@ export default function Courses() {
       <section className="ov-courses-hero">
         <div className="ov-courses-hero-content">
           <span>
-            {COHORT.label} cohort · Starts {COHORT.startDateLabel}
+            Next cohort date to be announced
           </span>
           <h1>
             Find your direction.
